@@ -1,155 +1,26 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Camila — Desarrollo web</title>
-<meta name="description" content="Sitio personal de desarrollo de Camila: sitios estáticos con HTML, CSS y JavaScript publicados con GitHub Pages.">
-<style>
-*{box-sizing:border-box}html,body{margin:0;padding:0}
-body{background:#0b0713;color:#f3e8ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(600px 400px at 20% 10%,#7c3aed55,transparent),radial-gradient(600px 400px at 80% 90%,#ec489955,transparent),#0b0713}
-main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:64px 20px 80px}
-header{text-align:center;margin-bottom:40px}
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camila — Front-end y diseño de interfaces</title>
+<meta name="description" content="Portfolio front-end de Camila: HTML, CSS y JavaScript, con un estudio de color interactivo para generar paletas y degradados.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0713;color:#f3e8ff;line-height:1.6}
+.bg{position:fixed;inset:0;background:radial-gradient(600px 400px at 20% 10%,#7c3aed55,transparent),radial-gradient(600px 400px at 80% 90%,#ec489955,transparent)}main{position:relative;max-width:760px;margin:0 auto;padding:56px 20px 72px}
 h1{font-size:2.6rem;margin:0;background:linear-gradient(90deg,#c084fc,#f472b6,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:#c4b5fd;margin:8px 0 0}
-section{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px;margin-bottom:20px;backdrop-filter:blur(6px)}
-h2{margin:0 0 12px;font-size:1.25rem;color:#f0abfc}
-ul{margin:0;padding-left:20px}li{margin-bottom:8px}
-a{color:#f0abfc}code{background:#1e1033;padding:2px 6px;border-radius:4px}
-.links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:16px}
-button{padding:10px 18px;border-radius:999px;border:0;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:700;cursor:pointer;font-size:1rem}
-#demo{margin-top:14px;font-family:monospace;font-size:1.15rem}
-#swatch{height:64px;border-radius:12px;margin-top:12px;background:#a855f7;transition:background .3s}
-footer{text-align:center;color:#a78bfa;font-size:.9rem}
-</style>
-</head>
-<body>
-<div class="bg"></div>
-<main>
-<header>
-<h1>Camila</h1>
-<p class="sub">Desarrollo web — HTML, CSS, JavaScript y GitHub Pages</p>
-<div class="links"><a href="https://github.com/camilasrrn">GitHub</a></div>
-</header>
-<section>
-<h2>Sobre este sitio</h2>
-<p>Sitio personal construido con HTML, CSS y JavaScript y publicado con GitHub Pages. El código está en el repositorio <a href="https://github.com/camilasrrn/camilasrrn.github.io">camilasrrn.github.io</a>. Es un sitio no comercial.</p>
-</section>
-<section>
-<h2>Qué hay aquí</h2>
-<ul>
-<li><strong>Este sitio:</strong> página estática con HTML y CSS, desplegada directamente desde GitHub.</li>
-<li><strong>Perfil de GitHub:</strong> repositorios y proyectos en <a href="https://github.com/camilasrrn">github.com/camilasrrn</a>.</li>
-<li><strong>Aprendiendo en público:</strong> notas y pequeños experimentos de desarrollo web publicados en esta página.</li>
-</ul>
-</section>
-<section>
-<h2>Mini demo en JavaScript</h2>
-<p>Un ejemplo pequeño hecho con JavaScript en esta misma página: genera un color aleatorio y lo muestra.</p>
-<button id="btn" type="button">Generar color</button>
-<p id="demo">Pulsa el botón para ver un color.</p>
-<div id="swatch"></div>
-</section>
-
-<section>
-<h2>Minijuego: Corre Alto</h2>
-<p>Arrastra con el dedo para moverte suave de lado a lado y elige la puerta buena. Taller te hace más alto, Thicker más ancho. ¡Llega a la meta!</p>
-<canvas id="game" width="640" height="400" style="width:100%;border-radius:12px;background:#38bdf8;display:block;touch-action:none"></canvas>
-<p style="margin-top:10px"><button id="startBtn" type="button" style="padding:10px 18px;border-radius:999px;border:0;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:700;cursor:pointer">Jugar</button> <span id="gameStatus">Altura: 100 · Grosor: 100 · Monedas: 0</span></p>
-<p style="color:#9ca3af;font-size:.9rem">Móvil: arrastra el dedo sobre el juego. PC: mueve el ratón o usa ← →.</p>
-</section>
-<section>
-<h2>Stack</h2>
-<p>HTML · CSS · JavaScript · Git · GitHub Pages</p>
-</section>
-<footer>© Camila — Sitio no comercial.</footer>
-</main>
+section{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px;margin:20px 0}h2{color:#f0abfc;margin:0 0 12px}a{color:#f0abfc}
+button{padding:10px 18px;border-radius:999px;border:0;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:700;cursor:pointer}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}.sw{height:90px;border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding:8px;font-family:monospace;font-size:.8rem;color:#fff;text-shadow:0 1px 3px #000;cursor:pointer}
+#gradient{height:80px;border-radius:12px;margin:16px 0}code{background:#1e1033;padding:2px 6px;border-radius:4px;word-break:break-all}footer{text-align:center;color:#a78bfa}</style></head>
+<body><div class="bg"></div><main>
+<header style="text-align:center"><h1>Camila</h1><p>Front-end — HTML, CSS, JavaScript y diseño de interfaces</p><p><a href="https://github.com/camilasrrn">GitHub</a></p></header>
+<section><h2>Sobre mí</h2><p>Desarrollo interfaces web con HTML, CSS y JavaScript y las publico con GitHub Pages. Me interesa cómo el color, el espaciado y la tipografía cambian la forma en que una página se siente. Este sitio es mi portfolio y mi laboratorio de diseño: todo lo que ves está hecho a mano, sin frameworks.</p></section>
+<section><h2>Proyecto: Estudio de color</h2><p>Una herramienta front-end que genera paletas de 5 colores, crea un degradado CSS a partir de ellas y te deja copiar el código. Pulsa el botón, o toca un color para copiar su código hexadecimal.</p>
+<button id="gen" type="button">Generar paleta</button><div class="palette" id="palette"></div><div id="gradient"></div><p><code id="css"></code></p><p id="msg"></p></section>
+<section><h2>Qué practico aquí</h2><ul><li>Maquetación responsive con CSS Grid y Flexbox</li><li>Animaciones y degradados con CSS</li><li>Interacción en el navegador con JavaScript vanilla</li><li>Accesibilidad: contraste, foco visible y texto legible</li></ul></section>
+<section><h2>Stack</h2><p>HTML · CSS · JavaScript · Git · GitHub Pages</p></section>
+<footer>© Camila — Sitio no comercial.</footer></main>
 <script>
-document.getElementById('btn').addEventListener('click', function() {
-  var color = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
-  var demo = document.getElementById('demo');
-  demo.textContent = 'Color: ' + color;
-  demo.style.color = color;
-  document.getElementById('swatch').style.background = color;
-});
-</script>
-
-<script>
-(function(){
-const c=document.getElementById('game'); if(!c) return; const x=c.getContext('2d');
-let running=false, px=320, targetX=320, height=100, thick=100, coins=0, dist=0, speed=0, last=0, objs=[], spawnT=0;
-function reset(){height=100;thick=100;coins=0;dist=0;objs=[];px=320;targetX=320;running=true;document.getElementById('gameStatus').textContent='¡Corre!';}
-function proj(z){ // z 0=near, 1=far ; returns scale, y
-  let s=0.25+ (1-z)*0.75; return {s:s, y: 360 - z*260};
-}
-function draw(){
- x.clearRect(0,0,640,400);
- // sky
- let g=x.createLinearGradient(0,0,0,400); g.addColorStop(0,'#38bdf8'); g.addColorStop(1,'#bae6fd'); x.fillStyle=g; x.fillRect(0,0,640,400);
- // track perspective
- x.fillStyle='#e0f2fe'; x.beginPath(); x.moveTo(140,110); x.lineTo(500,110); x.lineTo(640,400); x.lineTo(0,400); x.closePath(); x.fill();
- x.strokeStyle='rgba(255,255,255,.7)'; x.lineWidth=4;
- for(let i=0;i<6;i++){let z=((dist*0.02+i)%6)/6; let p=proj(z); x.beginPath(); x.moveTo(320-(320-p.y/400*320)*0.2, p.y); x.lineTo(320+(320-p.y/400*320)*0.2, p.y); x.stroke();}
- // objects far to near
- objs.slice().sort((a,b)=>b.z-a.z).forEach(o=>{
-   let p=proj(o.z); let w=180*p.s, h=110*p.s; let cx=320+(o.x-320)*p.s*1.6;
-   if(o.type==='gate'){
-     x.fillStyle=o.good?'#0ea5e9':'#ef4444'; x.globalAlpha=.92; x.fillRect(cx-w/2, p.y-h, w, h); x.globalAlpha=1;
-     x.fillStyle='#fff'; x.font='bold '+Math.max(12,20*p.s)+'px sans-serif'; x.textAlign='center';
-     x.fillText(o.label, cx, p.y-h+24*p.s); x.fillText(o.val, cx, p.y-12*p.s); x.textAlign='left';
-   } else if(o.type==='coin'){
-     x.fillStyle='#fbbf24'; x.beginPath(); x.arc(cx, p.y-20*p.s, 12*p.s, 0, 7); x.fill(); x.fillStyle='#92400e'; x.font='bold 12px sans-serif'; x.fillText('$', cx-3, p.y-16*p.s);
-   } else if(o.type==='enemy'){
-     x.fillStyle='#ef4444'; x.beginPath(); x.arc(cx, p.y-40*p.s, 14*p.s, 0, 7); x.fill(); x.fillRect(cx-10*p.s, p.y-28*p.s, 20*p.s, 34*p.s);
-   }
- });
- // player stickman, taller/thicker
- let hs=height/100, ts=thick/100;
- let py=370, ph=90*hs, pw=14*ts;
- x.fillStyle='#f97316'; x.beginPath(); x.arc(px, py-ph, 16*ts, 0, 7); x.fill();
- x.strokeStyle='#f97316'; x.lineWidth=10*ts; x.lineCap='round';
- x.beginPath(); x.moveTo(px, py-ph+14); x.lineTo(px, py-30); x.moveTo(px, py-ph+28); x.lineTo(px-18*ts, py-55); x.moveTo(px, py-ph+28); x.lineTo(px+18*ts, py-55); x.moveTo(px, py-30); x.lineTo(px-12*ts, py); x.moveTo(px, py-30); x.lineTo(px+12*ts, py); x.stroke();
- x.fillStyle='rgba(0,0,0,.18)'; x.beginPath(); x.ellipse(px, 392, 26*ts, 6, 0, 0, 7); x.fill();
- x.fillStyle='#fff'; x.font='bold 16px sans-serif'; x.fillText('Altura: '+Math.round(height)+'  Grosor: '+Math.round(thick)+'  🪙 '+coins+'  '+Math.floor(dist)+' m', 12, 24);
- document.getElementById('gameStatus').textContent='Altura: '+Math.round(height)+' · Grosor: '+Math.round(thick)+' · Monedas: '+coins;
-}
-function step(ts){
- if(!running) return; let dt=Math.min(32, ts-last||16); last=ts; dist+=dt*0.045; spawnT+=dt;
- px += (targetX-px)*0.18;
- if(spawnT>750){spawnT=0; let r=Math.random();
-   if(r<0.55){ // pair of gates
-     let leftGood=Math.random()<0.7;
-     objs.push({type:'gate',z:1,x:200,good:leftGood,label:leftGood?'Taller':'Shorter',val:leftGood?'+100':'-25'});
-     objs.push({type:'gate',z:1,x:440,good:!leftGood,label:!leftGood?'Taller':'Shorter',val:!leftGood?'+100':'-25'});
-   } else if(r<0.7){ objs.push({type:'gate',z:1,x:200,good:true,label:'Thicker',val:'+50'}); objs.push({type:'gate',z:1,x:440,good:false,label:'Thinner',val:'-25'});
-   } else if(r<0.85){ objs.push({type:'coin',z:1,x:200+Math.random()*240});
-   } else { objs.push({type:'enemy',z:1,x:200+Math.random()*240}); }
- }
- objs.forEach(o=>{o.z-=dt*0.00045;});
- objs=objs.filter(o=>{
-   if(o.z<=0.02){
-     let cx=320+(o.x-320)*0.25*1.6; // approx near position
-     if(Math.abs(px-o.x)<70){
-       if(o.type==='gate'){ if(o.label==='Taller') height+=100; if(o.label==='Shorter') height=Math.max(40,height-25); if(o.label==='Thicker') thick+=50; if(o.label==='Thinner') thick=Math.max(40,thick-25); }
-       if(o.type==='coin') coins+=10;
-       if(o.type==='enemy'){ height=Math.max(40,height-40); thick=Math.max(40,thick-20); }
-     }
-     return false;
-   } return o.z>-0.1;
- });
- if(height<=40){running=false;document.getElementById('gameStatus').textContent='Fin. Te quedaste muy bajo. ¡Inténtalo otra vez!';}
- if(dist>800){running=false;document.getElementById('gameStatus').textContent='¡Victoria! Llegaste a la meta con altura '+Math.round(height)+' y '+coins+' monedas.';}
- draw(); if(running) requestAnimationFrame(step); else draw();
-}
-document.getElementById('startBtn').addEventListener('click',()=>{reset();last=performance.now();requestAnimationFrame(step);});
-function moveTo(clientX){let r=c.getBoundingClientRect(); targetX=Math.max(60,Math.min(580,(clientX-r.left)/r.width*640));}
-c.addEventListener('pointerdown',e=>{moveTo(e.clientX); c.setPointerCapture(e.pointerId);});
-c.addEventListener('pointermove',e=>{if(e.buttons) moveTo(e.clientX);});
-window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft') targetX=Math.max(60,targetX-40); if(e.key==='ArrowRight') targetX=Math.min(580,targetX+40);});
-draw();
-})();
-</script>
-
-</body>
-</html>
+function rnd(){return '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0')}
+function gen(){let cols=[rnd(),rnd(),rnd(),rnd(),rnd()];let p=document.getElementById('palette');p.innerHTML='';
+cols.forEach(function(c){let d=document.createElement('div');d.className='sw';d.style.background=c;d.textContent=c;d.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(c);document.getElementById('msg').textContent='Copiado: '+c};p.appendChild(d)});
+let css='background: linear-gradient(90deg, '+cols.join(', ')+');';document.getElementById('gradient').style.background='linear-gradient(90deg,'+cols.join(',')+')';document.getElementById('css').textContent=css;}
+document.getElementById('gen').onclick=gen;gen();
+</script></body></html>
