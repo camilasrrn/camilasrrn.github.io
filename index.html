@@ -20,6 +20,11 @@ function luminance(r, g, b) {
   const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
 }</pre></section>
+
+<section><h2>Matriz de contraste y accesibilidad</h2><p>Ratio de contraste de cada color de la paleta sobre blanco y sobre negro, con el criterio WCAG AA (4.5:1 para texto normal).</p><div id="matrix" style="overflow:auto"></div><p id="a11y"></p></section>
+<section><h2>Simulación de daltonismo</h2><p>Así se vería la paleta con protanopia, deuteranopia y tritanopia, para comprobar que los colores se siguen distinguiendo.</p><div id="blind"></div></section>
+<section><h2>Biblioteca y exportación completa</h2><p><button id="savePal" type="button">Guardar paleta</button> <button id="loadPal" type="button">Cargar guardada</button></p><pre id="export2"></pre></section>
+<section><h2>Decisiones de diseño</h2><ul><li>El color se calcula en HSL para controlar tono, saturación y luz por separado.</li><li>La accesibilidad no es un extra: cada paleta se evalúa antes de exportarla.</li><li>Próximo: temas claro/oscuro automáticos y tokens para Figma.</li></ul></section>
 <section><h2>Sobre mí y stack</h2><p>Desarrollo interfaces con HTML, CSS y JavaScript, con atención al color, el espaciado, la tipografía y la accesibilidad. Publico con GitHub Pages.</p><p>HTML · CSS · JavaScript · Diseño UI · Accesibilidad WCAG · Git</p></section>
 </main><footer>© Camila — Proyecto personal, no comercial. Código en <a href="https://github.com/camilasrrn/camilasrrn.github.io">GitHub</a>.</footer>
 <script>
@@ -32,4 +37,22 @@ cols.forEach(function(rgb){let h=hex(rgb),d=document.createElement('div');d.clas
 document.getElementById('contrast').textContent='Contraste del color principal sobre blanco: '+(1.05/(lum(cols[0])+.05)).toFixed(2)+':1 '+(1.05/(lum(cols[0])+.05)>=4.5?'(cumple WCAG AA para texto)':'(usa texto grande o fondo oscuro)');
 document.getElementById('export').textContent=':root {\n'+cols.map(function(c,i){return '  --color-'+(i+1)+': '+hex(c)+';'}).join('\n')+'\n}\n\n// Tailwind\ncolors: { brand: ['+cols.map(c=>"'"+hex(c)+"'").join(', ')+'] }';}
 document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>gen(b.dataset.mode));gen('comp');
+
+let currentCols=[];
+const _gen=gen; gen=function(mode){_gen(mode);
+// recover colors from export text
+let hexes=[...document.getElementById('export').textContent.matchAll(/#[0-9a-f]{6}/g)].map(m=>m[0]).slice(0,5);
+currentCols=hexes;
+let rows=hexes.map(function(h){let rgb=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));let cw=(1.05/(lum(rgb)+.05)).toFixed(2),cb=((lum(rgb)+.05)/.05).toFixed(2);return '<tr><td><span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:'+h+'"></span> '+h+'</td><td>'+cw+':1 '+(cw>=4.5?'AA':'—')+'</td><td>'+cb+':1 '+(cb>=4.5?'AA':'—')+'</td></tr>'}).join('');
+document.getElementById('matrix').innerHTML='<table style="width:100%;border-collapse:collapse"><tr><th align="left">Color</th><th align="left">Sobre blanco</th><th align="left">Sobre negro</th></tr>'+rows+'</table>';
+document.getElementById('a11y').textContent='Informe: '+hexes.filter(function(h){let rgb=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return 1.05/(lum(rgb)+.05)>=4.5}).length+' de 5 colores cumplen AA sobre blanco.';
+let mats={Protanopia:[.567,.433,0,.558,.442,0,0,.242,.758],Deuteranopia:[.625,.375,0,.7,.3,0,0,.3,.7],Tritanopia:[.95,.05,0,0,.433,.567,0,.475,.525]};
+document.getElementById('blind').innerHTML=Object.entries(mats).map(function(e){let sw=hexes.map(function(h){let rgb=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));let m=e[1];let out=[0,1,2].map(r=>Math.round(m[r*3]*rgb[0]+m[r*3+1]*rgb[1]+m[r*3+2]*rgb[2]));return '<span title="'+h+'" style="display:inline-block;width:44px;height:44px;border-radius:8px;margin:4px;background:rgb('+out.join(',')+')"></span>'}).join('');return '<p><strong>'+e[0]+'</strong><br>'+sw+'</p>'}).join('');
+document.getElementById('export2').textContent='// SCSS\n'+hexes.map((h,i)=>'$color-'+(i+1)+': '+h+';').join('\n')+'\n\n// Design tokens JSON\n'+JSON.stringify({color:Object.fromEntries(hexes.map((h,i)=>['brand-'+(i+1),{value:h}]))},null,2);
+};
+document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>gen(b.dataset.mode));
+document.getElementById('savePal').onclick=function(){localStorage.setItem('chroma-palette',JSON.stringify(currentCols));alert('Paleta guardada en este navegador')};
+document.getElementById('loadPal').onclick=function(){let s=localStorage.getItem('chroma-palette');alert(s?'Paleta guardada: '+JSON.parse(s).join(', '):'No hay ninguna paleta guardada todavía')};
+gen('comp');
+
 </script></body></html>
