@@ -1,26 +1,35 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Camila — Front-end y diseño de interfaces</title>
-<meta name="description" content="Portfolio front-end de Camila: HTML, CSS y JavaScript, con un estudio de color interactivo para generar paletas y degradados.">
-<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0713;color:#f3e8ff;line-height:1.6}
-.bg{position:fixed;inset:0;background:radial-gradient(600px 400px at 20% 10%,#7c3aed55,transparent),radial-gradient(600px 400px at 80% 90%,#ec489955,transparent)}main{position:relative;max-width:760px;margin:0 auto;padding:56px 20px 72px}
-h1{font-size:2.6rem;margin:0;background:linear-gradient(90deg,#c084fc,#f472b6,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
-section{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px;margin:20px 0}h2{color:#f0abfc;margin:0 0 12px}a{color:#f0abfc}
-button{padding:10px 18px;border-radius:999px;border:0;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:700;cursor:pointer}
-.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}.sw{height:90px;border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding:8px;font-family:monospace;font-size:.8rem;color:#fff;text-shadow:0 1px 3px #000;cursor:pointer}
-#gradient{height:80px;border-radius:12px;margin:16px 0}code{background:#1e1033;padding:2px 6px;border-radius:4px;word-break:break-all}footer{text-align:center;color:#a78bfa}</style></head>
-<body><div class="bg"></div><main>
-<header style="text-align:center"><h1>Camila</h1><p>Front-end — HTML, CSS, JavaScript y diseño de interfaces</p><p><a href="https://github.com/camilasrrn">GitHub</a></p></header>
-<section><h2>Sobre mí</h2><p>Desarrollo interfaces web con HTML, CSS y JavaScript y las publico con GitHub Pages. Me interesa cómo el color, el espaciado y la tipografía cambian la forma en que una página se siente. Este sitio es mi portfolio y mi laboratorio de diseño: todo lo que ves está hecho a mano, sin frameworks.</p></section>
-<section><h2>Proyecto: Estudio de color</h2><p>Una herramienta front-end que genera paletas de 5 colores, crea un degradado CSS a partir de ellas y te deja copiar el código. Pulsa el botón, o toca un color para copiar su código hexadecimal.</p>
-<button id="gen" type="button">Generar paleta</button><div class="palette" id="palette"></div><div id="gradient"></div><p><code id="css"></code></p><p id="msg"></p></section>
-<section><h2>Qué practico aquí</h2><ul><li>Maquetación responsive con CSS Grid y Flexbox</li><li>Animaciones y degradados con CSS</li><li>Interacción en el navegador con JavaScript vanilla</li><li>Accesibilidad: contraste, foco visible y texto legible</li></ul></section>
-<section><h2>Stack</h2><p>HTML · CSS · JavaScript · Git · GitHub Pages</p></section>
-<footer>© Camila — Sitio no comercial.</footer></main>
+<title>Camila — Chroma Studio, sistema de color para interfaces</title>
+<meta name="description" content="Chroma Studio, proyecto front-end de Camila: genera sistemas de color accesibles con armonías, contraste WCAG y exportación a CSS y Tailwind.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0713;color:#f3e8ff;line-height:1.65}
+header{padding:64px 20px 32px;text-align:center;background:radial-gradient(800px 400px at 50% 0,#7c3aed66,transparent)}h1{font-size:2.8rem;margin:0;background:linear-gradient(90deg,#c084fc,#f472b6,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+main{max-width:920px;margin:0 auto;padding:20px}section{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:26px;margin:22px 0}h2{color:#f0abfc;margin:0 0 12px}a{color:#f0abfc}
+button{padding:10px 18px;border-radius:999px;border:0;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:700;cursor:pointer;margin:4px}
+.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}.sw{height:110px;border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-family:monospace;font-size:.82rem;color:#fff;text-shadow:0 1px 3px #000;cursor:pointer}
+pre{background:#160b2e;padding:16px;border-radius:12px;overflow:auto;font-size:.85rem}footer{text-align:center;color:#a78bfa;padding:32px}</style></head>
+<body><header><h1>Chroma Studio</h1><p>por Camila — front-end, diseño de interfaces y accesibilidad</p><p><a href="https://github.com/camilasrrn">GitHub</a></p></header>
+<main>
+<section><h2>El proyecto</h2><p>Chroma Studio genera sistemas de color completos para interfaces web, no solo colores bonitos sueltos. A partir de un color base calcula armonías complementarias, análogas y triádicas, comprueba el contraste según WCAG y exporta el resultado como variables CSS o configuración de Tailwind, listo para pegar en un proyecto. Todo funciona en el navegador, con JavaScript vanilla.</p></section>
+<section><h2>Demo en vivo</h2><p>Elige una armonía y genera tu sistema. Toca cualquier color para copiarlo.</p>
+<button data-mode="comp" type="button">Complementaria</button><button data-mode="ana" type="button">Análoga</button><button data-mode="tri" type="button">Triádica</button>
+<div class="palette" id="palette"></div><p id="contrast"></p><pre id="export"></pre></section>
+<section><h2>Cómo funciona</h2><ul><li><strong>Color:</strong> conversión HSL ↔ RGB ↔ hexadecimal en JavaScript.</li><li><strong>Armonías:</strong> rotaciones de tono de 30°, 120° y 180° sobre la rueda de color.</li><li><strong>Accesibilidad:</strong> luminancia relativa y ratio de contraste WCAG para texto sobre cada color.</li><li><strong>Exportación:</strong> variables CSS (<code>--color-1</code>…) y objeto de Tailwind.</li></ul>
+<pre>// Contraste WCAG, simplificado
+function luminance(r, g, b) {
+  const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}</pre></section>
+<section><h2>Sobre mí y stack</h2><p>Desarrollo interfaces con HTML, CSS y JavaScript, con atención al color, el espaciado, la tipografía y la accesibilidad. Publico con GitHub Pages.</p><p>HTML · CSS · JavaScript · Diseño UI · Accesibilidad WCAG · Git</p></section>
+</main><footer>© Camila — Proyecto personal, no comercial. Código en <a href="https://github.com/camilasrrn/camilasrrn.github.io">GitHub</a>.</footer>
 <script>
-function rnd(){return '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0')}
-function gen(){let cols=[rnd(),rnd(),rnd(),rnd(),rnd()];let p=document.getElementById('palette');p.innerHTML='';
-cols.forEach(function(c){let d=document.createElement('div');d.className='sw';d.style.background=c;d.textContent=c;d.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(c);document.getElementById('msg').textContent='Copiado: '+c};p.appendChild(d)});
-let css='background: linear-gradient(90deg, '+cols.join(', ')+');';document.getElementById('gradient').style.background='linear-gradient(90deg,'+cols.join(',')+')';document.getElementById('css').textContent=css;}
-document.getElementById('gen').onclick=gen;gen();
+function hsl(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;let k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return [f(0),f(8),f(4)].map(v=>Math.round(v*255))}
+function hex(rgb){return '#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('')}
+function lum(rgb){let f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return .2126*f(rgb[0])+.7152*f(rgb[1])+.0722*f(rgb[2])}
+function gen(mode){let base=Math.floor(Math.random()*360),offs={comp:[0,30,180,210,150],ana:[0,30,60,-30,-60],tri:[0,120,240,60,180]}[mode];
+let cols=offs.map(function(o,i){return hsl(base+o,72,42+i*7)});let p=document.getElementById('palette');p.innerHTML='';
+cols.forEach(function(rgb){let h=hex(rgb),d=document.createElement('div');d.className='sw';d.style.background=h;d.innerHTML=h+'<br>contraste '+(1.05/(lum(rgb)+.05)).toFixed(2)+':1';d.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(h)};p.appendChild(d)});
+document.getElementById('contrast').textContent='Contraste del color principal sobre blanco: '+(1.05/(lum(cols[0])+.05)).toFixed(2)+':1 '+(1.05/(lum(cols[0])+.05)>=4.5?'(cumple WCAG AA para texto)':'(usa texto grande o fondo oscuro)');
+document.getElementById('export').textContent=':root {\n'+cols.map(function(c,i){return '  --color-'+(i+1)+': '+hex(c)+';'}).join('\n')+'\n}\n\n// Tailwind\ncolors: { brand: ['+cols.map(c=>"'"+hex(c)+"'").join(', ')+'] }';}
+document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>gen(b.dataset.mode));gen('comp');
 </script></body></html>
